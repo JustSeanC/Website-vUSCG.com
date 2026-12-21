@@ -7,7 +7,7 @@
 		<li class="submenu"><a href="sop.html">Policy</a>
 		<ul>
 			<li><a href="sop.html">General SOP</a></li>
-			<li><a href="https://docs.google.com/document/d/1dULzrl4F9T-Hg8KkAth8GAA5x-krxLjPcFlS4YDioRM/edit?usp=sharing">Privacy Policy</a></li>
+			<li><a href="/privacy.html">Privacy Policy</a></li>
 			<li><a href="training.html">Training</a></li>
 		</ul>
 		</li>

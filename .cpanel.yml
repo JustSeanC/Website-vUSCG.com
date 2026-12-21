@@ -2,6 +2,10 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/vuscgco1/public_html/
+    - /bin/cp privacy.html $DEPLOYPATH
+    - /bin/mkdir -p "${DEPLOYPATH}_includes"
+    - /bin/cp _includes/nav.php "${DEPLOYPATH}_includes/"
+    - /bin/cp yearlystats.html $DEPLOYPATH
     - /bin/cp index.html $DEPLOYPATH
     - /bin/cp about.html $DEPLOYPATH
     - /bin/cp staff.html $DEPLOYPATH

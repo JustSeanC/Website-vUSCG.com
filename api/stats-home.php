@@ -352,9 +352,21 @@ function write_cache(array $cacheCfg, array $payload): void
     @file_put_contents($file, json_encode($payload));
 }
 
+function with_pilot_totals(array $data): array
+{
+    // Never fall back to spreadsheet membership or cached historical pilot counts.
+    $raw = http_get_text('https://crew.vuscg.com/api/pilot-counts.php');
+    $totals = is_string($raw) ? json_decode($raw, true) : [];
+    foreach (['active_pilots', 'mission_rated_pilots'] as $key) {
+        $number = $totals[$key] ?? null;
+        $data['stats'][$key] = is_int($number) && $number >= 0 ? $number : null;
+    }
+    return $data;
+}
+
 $cached = read_cache($config['cache']);
 if ($cached) {
-    echo json_encode($cached);
+    echo json_encode(with_pilot_totals($cached));
     exit;
 }
 
@@ -382,6 +394,7 @@ $payload = [
     ],
 ];
 
+$payload = with_pilot_totals($payload);
 write_cache($config['cache'], $payload);
 
 echo json_encode($payload);
